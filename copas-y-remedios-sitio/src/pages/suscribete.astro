@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/suscribete.css';
+import baby from '../assets/oooh-baby.woff2?url';
+---
+<Base titulo="Suscríbete | Copas y Remedios" desc="Suscríbete a Copas y Remedios y recibe un aviso por correo cada vez que haya un artículo nuevo sobre vino." clase="home">
+<link rel="preload" href={baby} as="font" type="font/woff2" crossorigin>
+<main class="portada sus-p">
+<picture class="foto">
+<source media="(max-width:820px)" type="image/webp" srcset="/fotos/copas-portada-movil.webp">
+<img src="/fotos/copas-portada.webp" srcset="/fotos/copas-portada-800.webp 800w,/fotos/copas-portada.webp 1920w" sizes="92vw" width="1920" height="929" alt="Copas de vino blanco, rosado y tinto sobre la mesa" fetchpriority="high">
+</picture>
+<div class="sus-t">
+<h1><span class="sus-m">Suscríbete</span> <span class="sus-c">y recibe cada nuevo artículo</span></h1>
+<form id="f-sus" novalidate>
+<p class="sus-d">Escribe tu correo y te avisaremos cuando haya algo nuevo en el blog.</p>
+<div class="sus-f"><label class="sus-o" for="correo">Tu correo electrónico</label><input id="correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="Tu correo electrónico" maxlength="254" required><button>Suscribirme</button></div>
+<div class="sus-o" aria-hidden="true"><label>No llenar<input name="web" tabindex="-1" autocomplete="off"></label></div>
+<p class="sus-a" role="alert"></p>
+</form>
+<div class="sus-ok" tabindex="-1" hidden><p><strong>¡Gracias por suscribirte!</strong> Tu correo quedó registrado. Te avisaremos cada vez que haya un artículo nuevo.</p><a class="sus-b" href="/blog">Ver blog</a></div>
+</div>
+</main>
+</Base>
+<script>
+import { rpc } from '../lib/publico.js';
+const f = document.getElementById('f-sus') as HTMLFormElement, a = f.querySelector('.sus-a')!, b = f.querySelector('button')!, i = f.elements.namedItem('correo') as HTMLInputElement, w = f.elements.namedItem('web') as HTMLInputElement;
+i.addEventListener('input', () => { a.textContent = ''; i.removeAttribute('aria-invalid'); });
+f.addEventListener('submit', async (e) => {
+  e.preventDefault(); a.textContent = '';
+  const mal = (t: string, campo = true) => { a.textContent = t; if (campo) { i.setAttribute('aria-invalid', 'true'); i.focus(); } };
+  if (!i.value.trim() || !i.checkValidity()) return mal('Revisa tu correo, parece que le falta algo.');
+  b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    const r = await rpc('suscribir', { correo: i.value, web: w.value });
+    if (r === 'ok') { f.hidden = true; const ok = document.querySelector('.sus-ok') as HTMLElement; ok.hidden = false; ok.focus(); return; }
+    if (r === 'invalido') mal('Revisa tu correo, parece que le falta algo.'); else mal('Hay muchas suscripciones en este momento. Intenta de nuevo más tarde.', false);
+  } catch { mal('No pudimos registrar tu correo. Revisa tu internet e intenta de nuevo.', false); }
+  finally { b.disabled = false; b.textContent = 'Suscribirme'; }
+});
+</script>

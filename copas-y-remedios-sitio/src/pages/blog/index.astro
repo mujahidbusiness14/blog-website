@@ -1,0 +1,16 @@
+---
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import '../../styles/blog.css';
+import { listar, CACHE } from '../../lib/datos.js';
+import { entrada } from '../../lib/plantillas.js';
+const arts = await listar();
+Astro.response.headers.set('Cache-Control', CACHE);
+const html = arts.map((a, i) => entrada(a, { pronto: i === 0 })).join('\n');
+---
+<Base titulo="Blog | Copas y Remedios" desc="Artículos de Copas y Remedios: historias, emociones y aprendizajes alrededor del vino." clase="papel" cab="verde" blog>
+<main>
+<h1 class="oculto">Blog de Copas y Remedios</h1>
+<Fragment set:html={html} />
+</main>
+</Base>

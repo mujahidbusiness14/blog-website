@@ -1,0 +1,41 @@
+/* Subscribe page: the approved cover layout, with the approved "Una copa" photo and lettering */
+@font-face{font-family:"Oooh Baby";src:url(../assets/oooh-baby.woff2) format("woff2");font-display:swap}
+.sus-p::before{display:none}
+.sus-p::after{background:linear-gradient(90deg,rgba(48,48,28,.55),rgba(48,48,28,.28) 45%,transparent 72%),linear-gradient(transparent 46%,rgba(63,64,38,.25) 72%,rgba(128,128,75,.5))}
+.sus-t{position:absolute;z-index:2;left:calc(46*var(--u));bottom:calc(40*var(--u));width:calc(430*var(--u));color:#fff}
+.sus-t h1{margin:0}
+.sus-m{display:block;font-family:"Oooh Baby",cursive;font-size:calc(74*var(--u));line-height:1;-webkit-text-stroke:0;margin-left:calc(-3*var(--u))}
+.sus-c{display:block;font-size:calc(19*var(--u));line-height:1.25;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 .06em .2em rgba(0,0,0,.35)}
+.sus-d,.sus-ok p{margin:calc(14*var(--u)) 0 0;font-size:max(13px,calc(11*var(--u)));line-height:1.5;max-width:calc(390*var(--u))}
+.sus-f{display:flex;gap:calc(8*var(--u));margin-top:calc(14*var(--u))}
+.sus-f input{flex:1;min-width:0;height:max(42px,calc(33*var(--u)));padding:0 1.3em;border:max(1px,calc(.8*var(--u))) solid rgba(255,255,255,.85);border-radius:99em;background:rgba(48,48,28,.35);color:#fff;font:inherit;font-size:max(14px,calc(11.5*var(--u)))}
+.sus-f input::placeholder{color:rgba(255,255,255,.9)}
+.sus-f input:focus{outline:2px solid #fff;outline-offset:2px}
+.sus-f input[aria-invalid]{border-color:#ffd3b8}
+.sus-f button,.sus-b{height:max(42px,calc(33*var(--u)));padding:0 1.7em;border:0;border-radius:99em;background:var(--beige);color:#5d5f26;font:inherit;font-size:max(13px,calc(11.5*var(--u)));letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.sus-f button:hover,.sus-b:hover{background:#6c6e2d;color:var(--beige)}
+.sus-f button:disabled{opacity:.7;cursor:default}
+.sus-b{display:inline-flex;align-items:center;margin-top:calc(14*var(--u))}
+.sus-a{min-height:1.5em;margin:calc(7*var(--u)) 0 0;font-size:max(13px,calc(10.5*var(--u)));line-height:1.5}
+.sus-a:not(:empty){width:fit-content;padding:.2em 1em;border-radius:99em;background:rgba(70,30,15,.75)}
+.sus-o{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sus-ok:focus{outline:0}
+.sus-ok strong{font-weight:700}
+[hidden]{display:none!important}
+.baja{max-width:520px;margin:0 auto;padding:10vh 24px;text-align:center;color:#583517}
+.baja h1{margin:0;font-weight:400;font-size:28px}
+.baja p{margin:16px 0 26px;line-height:1.6}
+.baja button{min-height:46px;padding:0 28px;border:0;border-radius:99px;background:#6c6e2d;color:var(--beige);font:inherit;cursor:pointer}
+@media(max-width:820px){
+ .sus-p::after{background:linear-gradient(transparent 12%,rgba(48,48,28,.5) 45%,rgba(60,60,34,.8) 75%,rgba(100,100,58,.92))}
+ .sus-t{position:relative;left:auto;bottom:auto;width:100%;max-width:520px}
+ .sus-m{font-size:min(19cqw,104px);margin-left:-4px}
+ .sus-c{font-size:min(3.5cqw,21px);letter-spacing:.1em}
+ .sus-d,.sus-ok p{font-size:16px;margin-top:14px;max-width:none}
+ .sus-f{flex-direction:column;gap:12px;margin-top:16px}
+ .sus-f input,.sus-f button,.sus-b{flex:none;height:48px;font-size:16px}
+ .sus-f button,.sus-b{font-size:14px}
+ .sus-b{margin-top:18px}
+ .sus-a{font-size:14px;margin-top:10px}
+ .sus-a:not(:empty){border-radius:14px}
+}

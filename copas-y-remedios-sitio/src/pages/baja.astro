@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/suscribete.css';
+---
+<Base titulo="Cancelar suscripción | Copas y Remedios" desc="Cancela tu suscripción a Copas y Remedios." noindex>
+<main class="baja"><h1>Cancelar suscripción</h1><p id="b-t">Ya no recibirás avisos de nuevos artículos.</p><button id="b-si">Sí, cancelar mi suscripción</button></main>
+</Base>
+<script>
+import { rpc } from '../lib/publico.js';
+const t = new URLSearchParams(location.search).get('t') || '', p = document.getElementById('b-t')!, b = document.getElementById('b-si') as HTMLButtonElement;
+const fin = (x: string) => { p.textContent = x; b.remove(); };
+if (!/^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(t)) fin('Este enlace no está completo. Abre el enlace «Cancelar suscripción» desde uno de nuestros correos.');
+b.addEventListener('click', async () => {
+  b.disabled = true;
+  try { fin((await rpc('cancelar_suscripcion', { t })) ? 'Listo. Tu suscripción quedó cancelada.' : 'No encontramos esa suscripción. Es posible que ya esté cancelada.'); }
+  catch { b.disabled = false; p.textContent = 'No se pudo cancelar. Revisa tu internet e intenta de nuevo.'; }
+});
+</script>

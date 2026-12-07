@@ -1,0 +1,25 @@
+---
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import '../../styles/blog.css';
+import { obtener, limpio, CACHE } from '../../lib/datos.js';
+import { articulo, textoPlano } from '../../lib/plantillas.js';
+const a = await obtener(Astro.params.slug);
+if (!a) return new Response(null, { status: 404 });
+Astro.response.headers.set('Cache-Control', CACHE);
+const html = articulo(a, limpio(a.cuerpo));
+const t = textoPlano(a.cuerpo);
+const desc = a.bajada || (t.length > 155 ? t.slice(0, 155).replace(/\s\S*$/, '') + '…' : t);
+const pf = a.fotos?.portada || a.fotos?.izq;
+// Share picture: photos uploaded from the admin use their light copy (WhatsApp ignores heavy pictures).
+const subida = pf?.chica && /^https?:/.test(pf.url);
+const z = subida ? Math.min(1, 800 / Math.max(pf.w, pf.h * 0.75)) : 1;
+const og = { tipo: 'article', titulo: a.titulo, fecha: a.publicado_en, imagen: subida ? pf.chica : pf?.url, medida: pf?.w && pf?.h ? [Math.round(pf.w * z), Math.round(pf.h * z)] : null, alt: pf?.alt || a.titulo };
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.titulo, datePublished: a.publicado_en, inLanguage: 'es-MX', description: desc, author: { '@type': 'Organization', name: 'Copas y Remedios', url: 'https://www.instagram.com/caro_remedios/' }, ...(Astro.site && pf ? { image: new URL(pf.url, Astro.site).href, mainEntityOfPage: new URL(`/blog/${a.slug}`, Astro.site).href } : {}), isPartOf: { '@type': 'Blog', name: 'Copas y Remedios' } };
+---
+<Base titulo={`${a.titulo} | Copas y Remedios`} desc={desc} clase="papel" cab="clara" blog ld={ld} og={og}>
+<main>
+<Fragment set:html={html} />
+<p class="volver"><a class="leer" href="/blog">Ver blog</a></p>
+</main>
+</Base>

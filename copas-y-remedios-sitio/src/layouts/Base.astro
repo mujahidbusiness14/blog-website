@@ -1,0 +1,56 @@
+---
+import '../styles/site.css';
+import garet from '../assets/garet-book.woff2?url';
+import baby from '../assets/oooh-baby.woff2?url';
+const { titulo, desc, clase = '', cab = '', blog = false, noindex = false, ld, og = {} } = Astro.props;
+const abs = (u) => (Astro.site && u ? new URL(u, Astro.site).href : null);
+const canonica = abs(Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1'));
+const imagen = abs(og.imagen || '/img/compartir.jpg');
+const medida = og.imagen ? og.medida : [1200, 630];
+const logo = cab === 'verde' ? 'logo-crema' : 'logo-oliva';
+---
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>{titulo}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content={desc}>
+<meta name="theme-color" content={cab === 'verde' ? '#8e9051' : '#faf3ed'}>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+{canonica && !noindex && <link rel="canonical" href={canonica}>}
+<link rel="preload" href={garet} as="font" type="font/woff2" crossorigin>
+{blog && <link rel="preload" href={baby} as="font" type="font/woff2" crossorigin>}
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:type" content={og.tipo || 'website'}>
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Copas y Remedios">
+<meta property="og:title" content={og.titulo || titulo}>
+<meta property="og:description" content={desc}>
+{canonica && <meta property="og:url" content={canonica}>}
+{imagen && <>
+<meta property="og:image" content={imagen}>
+{medida && <><meta property="og:image:width" content={String(medida[0])}><meta property="og:image:height" content={String(medida[1])}></>}
+<meta property="og:image:alt" content={og.alt || 'Copas y Remedios: historias, emociones y aprendizajes alrededor del vino'}>
+<meta name="twitter:image" content={imagen}>
+</>}
+<meta name="twitter:card" content="summary_large_image">
+{og.fecha && <meta property="article:published_time" content={og.fecha}>}
+{ld && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
+</head>
+<body class={clase}>
+<header class:list={['cab', cab]}>
+<a class="logo" href="/"><img src={`/img/${logo}.svg`} width="2334" height="446" alt="Copas y Remedios"></a>
+<a class="nav inicio" href="/">Inicio</a>
+<a class="nav blog" href="/blog">Blog</a>
+<a class="nav sus" href="/suscribete">Suscríbete</a>
+</header>
+<slot />
+<footer class="pie">
+<a href="https://www.instagram.com/caro_remedios/" target="_blank" rel="noopener" aria-label="Copas y Remedios en Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><rect x="1.4" y="1.4" width="21.2" height="21.2" rx="5.6"/><circle cx="12" cy="12" r="4.9"/><circle cx="18" cy="6" r="1.4" fill="currentColor" stroke="none"/></svg>Copas y Remedios</a>
+</footer>
+</body>
+</html>

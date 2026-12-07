@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+const desc = 'Blog de vino de Copas y Remedios: historias, emociones y aprendizajes alrededor del vino.';
+const ld = { '@context': 'https://schema.org', '@type': 'Blog', name: 'Copas y Remedios', inLanguage: 'es-MX', description: desc, sameAs: ['https://www.instagram.com/caro_remedios/'] };
+---
+<Base titulo="Copas y Remedios | Blog de vino" desc={desc} clase="home" ld={ld}>
+<main class="portada">
+<picture class="foto">
+<source media="(max-width:820px)" type="image/webp" srcset="/img/portada-movil-720.webp 720w,/img/portada-movil-1066.webp 1066w" sizes="100vw">
+<img src="/img/portada-1066.webp" srcset="/img/portada-1066.webp 1066w,/img/portada-1764.webp 1764w" sizes="92vw" width="1764" height="811" alt="Caro, de Copas y Remedios, observa una copa de vino tinto en una cava" fetchpriority="high">
+</picture>
+<h1><span class="lema">Historias, emociones y aprendizajes</span> <img class="letra" src="/img/alrededor-del-vino.svg" width="2575" height="240" alt="alrededor del vino"></h1>
+<a class="boton" href="/blog">Ver blog</a>
+</main>
+</Base>
